@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoreo Presupuestario Interactivo (2023-2026)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-gray-800 min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 py-6 px-4 shadow-md text-white">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight" style="color: #fdc9cc;">Presupuesto Ambiental y Científico</h1>
+                <p class="text-slate-300 text-sm mt-1">Análisis visual de variación real 2023-2026: APN, CONICET e INTA</p>
+            </div>
+            <div class="bg-slate-800 px-4 py-2 rounded-lg text-xs border border-slate-700">
+                <span class="font-semibold text-amber-400">Inflación acumulada:</span> +765.2% (INDEC)
+            </div>
+        </div>
+    </header>
+
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 overflow-x-auto whitespace-nowrap">
+            <div class="flex space-x-2 py-3">
+                <button onclick="switchTab('resumen')" id="tab-resumen" class="nav-btn px-4 py-2 text-sm font-medium rounded-md bg-emerald-600 text-white">
+                    Resumen del Periodo
+                </button>
+                <button onclick="switchTab('evolucion')" id="tab-evolucion" class="nav-btn px-4 py-2 text-sm font-medium rounded-md text-gray-600 hover:bg-gray-100">
+                    Análisis por Organismo
+                </button>
+                <button onclick="switchTab('personal')" id="tab-personal" class="nav-btn px-4 py-2 text-sm font-medium rounded-md text-gray-600 hover:bg-gray-100">
+                    Gasto en Personal
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6">
+
+        <section id="content-resumen" class="tab-content active space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-xl font-bold mb-3 text-slate-800">Visualización de Datos Presupuestarios</h2>
+                        <p class="text-gray-600 leading-relaxed mb-4 text-sm">
+                            Esta plataforma interactiva transforma las planillas del Estado en gráficos dinámicos para que puedas comprenderlos. 
+                            Toda la información descuenta el impacto inflacionario (IPC INDEC) para reflejar la capacidad real de compra y ejecución de cada organismo.
+                        </p>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4 border-b pb-2">Organismos bajo análisis</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 p-4 rounded-lg border border-gray-100">
+                                <h4 class="text-sm font-bold text-emerald-800">CONICET (Consejo Nacional de Investigaciones Científicas y Técnicas)</h4>
+                                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                                    Principal organismo dedicado a la promoción y ejecución de la investigación científica y tecnológica en la Argentina. Su actividad abarca desde las ciencias de la salud y la ingeniería hasta las ciencias sociales.</p>
+                            </div>
+                            
+                            <div class="bg-slate-50 p-4 rounded-lg border border-gray-100">
+                                <h4 class="text-sm font-bold text-blue-800">INTA (Instituto Nacional de Tecnología Agropecuaria)</h4>
+                                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                                    Instituto estatal descentralizado que investiga y desarrolla innovaciones tecnológicas para mejorar la producción y competitividad del sector agropecuario y forestal.</p>
+                            </div>
+
+                            <div class="bg-slate-50 p-4 rounded-lg border border-gray-100">
+                                <h4 class="text-sm font-bold text-orange-800">APN (Administración de Parques Nacionales)</h4>
+                                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                                    APN: Entidad pública encargada de diseñar y fiscalizar las políticas de conservación de la biodiversidad, gestionando las áreas protegidas y los parques nacionales del país.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-amber-50 border-l-4 border-amber-500 rounded-r-lg text-xs text-amber-900">
+                        <strong>Nota de contexto institucional:</strong> Los tres organismos sufrieron modificaciones en sus ministerios de tutela (traspasos a Jefatura de Gabinete e Interior), marcando la agenda política del periodo analizado.
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3">Escalada Inflacionaria Anual</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center text-sm border-b pb-2">
+                                <span class="font-medium text-gray-600">Período 2023-2024</span>
+                                <span class="text-red-600 font-bold">+254.2%</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm border-b pb-2">
+                                <span class="font-medium text-gray-600">Período 2024-2025</span>
+                                <span class="text-red-600 font-bold">+84.5%</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm border-b pb-2">
+                                <span class="font-medium text-gray-600">Período 2025-2026</span>
+                                <span class="text-red-600 font-bold">+32.4%</span>
+                            </div>
+                            <div class="p-2 bg-red-50 rounded text-center text-xs text-red-800 font-semibold">
+                                Total Acumulado: +765.2%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-xs text-gray-500 mt-4 leading-relaxed bg-slate-50 p-3 rounded border">
+                        <strong>Metodología:</strong> Valores expresados en pesos constantes (Base Enero 2023). Se observa la contracción real de fondos al descontar el efecto inflacionario encadenado.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-center">
+                <p class="text-blue-800 text-sm font-medium">💡 <strong>Empezá a explorar:</strong> Hacé clic en la pestaña <strong>"Análisis por Organismo"</strong> en la barra superior para ver e interactuar con los gráficos de caídas.</p>
+            </div>
+        </section>
+
+        <section id="content-evolucion" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Evolución y Desfase Presupuestario</h2>
+                        <p class="text-gray-500 text-sm">Seleccioná un organismo para contrastar visualmente el Presupuesto Inicial, Vigente y Devengado.</p>
+                        <p class="text-gray-400 text-xs mt-1"><strong>Crédito inicial:</strong> Aprobado en enero. | <strong>Crédito vigente:</strong> Modificado por el Gobierno. | <strong>Gasto devengado:</strong> Lo ejecutado real.</p>
+                    </div>
+                    <div class="flex space-x-1 bg-gray-100 p-1 rounded-lg border border-gray-200 self-end md:self-auto">
+                        <button onclick="updateOrganismoChart('APN')" id="btn-org-APN" class="org-btn px-4 py-1.5 text-xs font-bold rounded-md bg-white shadow-sm text-slate-800">APN</button>
+                        <button onclick="updateOrganismoChart('CONICET')" id="btn-org-CONICET" class="org-btn px-4 py-1.5 text-xs font-bold rounded-md text-gray-600 hover:text-slate-800">CONICET</button>
+                        <button onclick="updateOrganismoChart('INTA')" id="btn-org-INTA" class="org-btn px-4 py-1.5 text-xs font-bold rounded-md text-gray-600 hover:text-slate-800">INTA</button>
+                    </div>
+                </div>
+
+                <div class="relative h-80 md:h-96 w-full bg-slate-50 p-4 rounded-xl border border-gray-100">
+                    <canvas id="organismoChart"></canvas>
+                </div>
+                
+                <p class="text-[11px] text-gray-400 mt-2 italic">
+                    (*) Nota sobre 2026: Año en curso. El desplome visual de la barra de Gasto Devengado (azul oscuro) responde a que representa la ejecución parcial acumulada de los meses transcurridos.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-xs bg-slate-900 text-slate-300 p-4 rounded-lg">
+                    <div>
+                        <span class="text-emerald-400 font-bold">Variación Real del Crédito Inicial (2023-2026):</span>
+                        <p id="var-inicial-text" class="mt-1 text-white font-medium">-31.3% (APN)</p>
+                    </div>
+                    <div>
+                        <span class="text-red-400 font-bold">Caída Real del Gasto Ejecutado / Devengado (2023-2026):</span>
+                        <p id="var-devengado-text" class="mt-1 text-white font-medium">-86.6% (APN)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-personal" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <h2 class="text-xl font-bold text-slate-800 mb-1">Impacto de la Masa Salarial (Inciso 1)</h2>
+                <p class="text-gray-500 text-sm mb-6">Porcentaje del presupuesto inicial utilizado exclusivamente para el pago de personal y salarios.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-gray-100 h-80 flex items-center justify-center">
+                        <canvas id="personalChart"></canvas>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-emerald-500 p-3 bg-slate-50 rounded-r-lg">
+                            <h4 class="font-bold text-sm text-slate-800">Parques Nacionales (APN)</h4>
+                            <p class="text-xs text-gray-600 mt-1"> En 2023, usaba el 42.1% de su presupuesto para pagar sueldos; en 2026, ese gasto llegó al <strong>65.5%</strong>.</p>
+                        </div>
+                        <div class="border-l-4 border-blue-600 p-3 bg-slate-50 rounded-r-lg">
+                            <h4 class="font-bold text-sm text-slate-800">CONICET</h4>
+                            <p class="text-xs text-gray-600 mt-1">El gasto asignado al pago de salarios y cargas sociales se ubicó en el <strong>73.8%</strong> de su presupuesto inicial hacia el cierre del periodo analizado.</p>
+                        </div>
+                        <div class="border-l-4 border-orange-500 p-3 bg-slate-50 rounded-r-lg">
+                            <h4 class="font-bold text-sm text-slate-800">INTA</h4>
+                            <p class="text-xs text-gray-600 mt-1">El organismo destina el <strong>86.8%</strong> de su crédito inicial al inciso de personal en 2026, lo que deja un margen del <strong>13.2%</strong> para el financiamiento de gastos operativos e investigación de campo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 text-[11px] py-4 px-4 border-t border-slate-800 text-center">
+        Fuentes oficiales de datos base: eSidif y Portal Presupuesto Abierto. Análisis en base Enero 2023.
+    </footer>
+
+    <script>
+        // DATOS EN MILLONES DE PESOS CONSTANTES DE ENERO 2023 (Controlados con el PDF de origen)
+        const datosOrganismos = {
+            APN: {
+                inicial: [18755.0, 9373.2, 10888.0, 12884.0],
+                vigente: [33200.0, 20778.1, 14962.8, 12365.8],
+                devengado: [30511.0, 18614.3, 12863.0, 4084.7],
+                varIni: "-31.3% (Pérdida real del presupuesto de apertura 2023-2026)",
+                varDev: "-86.6% (Caída real acumulada del gasto devengado total)"
+            },
+            CONICET: {
+                inicial: [111708.0, 56341.3, 77657.3, 73771.8],
+                vigente: [199561.0, 143256.1, 92556.5, 73392.7],
+                devengado: [199110.0, 142342.2, 92092.1, 31421.2],
+                varIni: "-34.0% (Pérdida real del presupuesto de apertura 2023-2026)",
+                varDev: "-84.2% (Caída real acumulada del gasto devengado total)"
+            },
+            INTA: {
+                inicial: [45688.0, 25089.8, 34337.0, 26971.4],
+                vigente: [88868.0, 64001.4, 35664.4, 26393.5],
+                devengado: [86738.0, 60283.7, 34194.7, 11275.9],
+                varIni: "-41.0% (Pérdida real del presupuesto de apertura 2023-2026)",
+                varDev: "-87.0% (Caída real acumulada del gasto devengado total)"
+            }
+        };
+
+        let chartInstanciaOrganismo = null;
+        let chartInstanciaPersonal = null;
+
+        // Función segura para cambiar de pestaña sin romper los renders de Chart.js
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white');
+                btn.classList.add('text-gray-600', 'hover:bg-gray-100');
+            });
+
+            document.getElementById('content-' + tabId).classList.add('active');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-600', 'hover:bg-gray-100');
+                activeBtn.classList.add('bg-emerald-600', 'text-white');
+            }
+            
+            // Renderizar bajo demanda al entrar a la pestaña correspondiente
+            if (tabId === 'evolucion') {
+                updateOrganismoChart('APN');
+            } else if (tabId === 'personal') {
+                renderPersonalChart();
+            }
+        }
+
+        // Gráfico dinámico de barras (Pestaña 2)
+        function updateOrganismoChart(orgKey) {
+            try {
+                document.querySelectorAll('.org-btn').forEach(btn => {
+                    btn.classList.remove('bg-white', 'shadow-sm', 'text-slate-800');
+                    btn.classList.add('text-gray-600', 'hover:text-slate-800');
+                });
+                const selectedBtn = document.getElementById('btn-org-' + orgKey);
+                if (selectedBtn) { selectedBtn.classList.add('bg-white', 'shadow-sm', 'text-slate-800'); }
+
+                document.getElementById('var-inicial-text').innerText = datosOrganismos[orgKey].varIni;
+                document.getElementById('var-devengado-text').innerText = datosOrganismos[orgKey].varDev;
+
+                const canvas = document.getElementById('organismoChart');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                
+                if (chartInstanciaOrganismo) { chartInstanciaOrganismo.destroy(); }
+
+                chartInstanciaOrganismo = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['2023 (Base)', '2024', '2025', '2026 (*)'],
+                        datasets: [
+                            { label: 'Crédito Inicial Constante', data: datosOrganismos[orgKey].inicial, backgroundColor: '#a7f3d0' },
+                            { label: 'Crédito Vigente Constante', data: datosOrganismos[orgKey].vigente, backgroundColor: '#93c5fd' },
+                            { label: 'Gasto Devengado (Ejecutado)', data: datosOrganismos[orgKey].devengado, backgroundColor: '#4f46e5' }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { 
+                            legend: { position: 'top' },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let valor = context.raw;
+                                        let base2023 = context.dataset.data[0];
+                                        let caida = ((valor - base2023) / base2023 * 100).toFixed(1);
+                                        let txtCaida = caida < 0 ? ` (Caída real: ${caida}%)` : '';
+                                        return context.dataset.label + ': $' + valor.toLocaleString('es-AR', {maximumFractionDigits:1}) + ' M' + txtCaida;
+                                    }
+                                }
+                            }
+                        },
+                        scales: { y: { beginAtZero: true, title: { display: true, text: 'Millones de pesos de Ene-23' } } }
+                    }
+                });
+            } catch (e) { console.error("Error cargando grafico de organismos:", e); }
+        }
+
+        // Gráfico de Personal (Pestaña 3)
+        function renderPersonalChart() {
+            try {
+                const canvas = document.getElementById('personalChart');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                
+                if (chartInstanciaPersonal) { chartInstanciaPersonal.destroy(); }
+
+                chartInstanciaPersonal = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['APN', 'CONICET', 'INTA'],
+                        datasets: [
+                            { label: '% Gasto Salarial 2023', data: [42.1, 68.8, 74.3], backgroundColor: '#cbd5e1' },
+                            { label: '% Gasto Salarial 2026', data: [65.5, 73.8, 86.8], backgroundColor: '#f97316' }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { max: 100, beginAtZero: true, title: { display: true, text: 'Porcentaje del Presupuesto (%)' } } }
+                    }
+                });
+            } catch (e) { console.error("Error cargando grafico de personal:", e); }
+        }
+
+        // Ejecutar inmediatamente al abrir la página
+        window.onload = function() {
+            // La primera pestaña ya no requiere inicializar ningún gráfico de participación.
+        };
+    </script>
+</body>
+</html>
